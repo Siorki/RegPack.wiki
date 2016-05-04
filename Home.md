@@ -16,24 +16,27 @@ This series of articles are the high-level design document for RegPack. They are
 When given a string as input, RegPack performs a series of operations to shorten its size. They can be split into two major phases :
 
 Preprocessing refactors the code to optimize for size and prepare for the packer. The output of this phase is still valid Javascript that can be executed as-is and is semantically equivalent to the original input.
-
+ 
 Packing performs lossless compression on the code, producing a string as output. It can only be executed after being unpacked : an short routine is appended that will decode it to the exact program that was provided as input.
 
 Each phase comprises several steps, whose execution is not necessarily linear and may incur branching. This is detailed further in the upcoming pages.
 
 ## Summary
 
-* Preprocessor
-* Environment factorization
-   > Refactoring w/ setInterval()
-   > Context method hashing
-   > Variable renaming
-* Crusher and packer
-   > Crusher
-   > Packer, character class
-   > Packer, negated character class
-* Visualization tools (GUI-only)
-* History and version contents
+[Preprocessor](Preprocessor)
+* Define environment
+* Wrap with setInterval
+* Hash context
+* Rename methods
+
+Crusher and packer
+* Crusher
+* Packer, character class
+* Packer, negated character class
+
+Visualization tools (GUI-only)
+
+History and version contents
  
 ## Current scope
  
