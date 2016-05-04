@@ -23,13 +23,13 @@ Each phase comprises several steps, whose execution is not necessarily linear an
 
 ## Summary
 
-[Preprocessor](Preprocessor)
+[Preprocessing](Preprocessing)
 * Define environment
 * Wrap with setInterval
 * Hash context
 * Rename methods
 
-Crusher and packer
+[Packing](Packing)
 * Crusher
 * Packer, character class
 * Packer, negated character class
