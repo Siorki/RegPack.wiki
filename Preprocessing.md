@@ -1,6 +1,6 @@
 # Preprocessing
 
-Preprocessing encompasses the fist series of operations performed on the input code. It has the following goals :
+Preprocessing encompasses the first series of operations performed on the input code. It has the following goals :
  - reduce the code size while maintaining its executable status
  - prepare it for the packer to optimize its efficiency
 
@@ -41,5 +41,5 @@ When several branches are created, only the one with the smallest packed size is
 
 ## Implementation
 
-The class ShapeShifter in in charge of all preprocessing operations.
+The class ShapeShifter is in charge of all preprocessing operations.
 The main entry point is ShapeShifter.preprocess()
