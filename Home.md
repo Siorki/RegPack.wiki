@@ -19,15 +19,17 @@ Preprocessing refactors the code to optimize for size and prepare for the packer
  
 Packing performs lossless compression on the code, producing a string as output. It can only be executed after being unpacked : an short routine is appended that will decode it to the exact program that was provided as input.
 
-Each phase comprises several steps, whose execution is not necessarily linear and may incur branching. This is detailed further in the upcoming pages.
+Each phase comprises several steps (or modules), whose execution is not necessarily linear and may incur branching. This is detailed further in the upcoming pages.
 
 ## Summary
 
+[Module Interface](Module Interface)
+
 [Preprocessing](Preprocessing)
-* Define environment
-* Wrap with setInterval
-* Hash context
-* Rename methods
+* [Define environment](Module - define environment)
+* [Wrap with setInterval](Module - wrap with setInterval)
+* [Hash contexts](Module - hash contexts)
+* [Rename variables](Module - rename variables)
 
 [Packing](Packing)
 * Crusher
@@ -40,5 +42,5 @@ History and version contents
  
 ## Current scope
  
-This document was written in April 2016 and covers RegPack up to version 4.0.x.
+This document was written in March - July 2016 and covers RegPack up to version 4.0.x.
 Planned features for major version 5 are mentioned yet may not be covered in details.
