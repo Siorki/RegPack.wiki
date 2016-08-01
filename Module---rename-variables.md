@@ -2,7 +2,89 @@
 
 ## Principle
 
+The crusher algorithm looks for ASCII characters that are not used inside the code and use them as tokens to replace longer, redundant strings. 
+Typical code uses a large part of the ASCII set, and the crusher usually runs out of tokens before all strings can be compressed.
+This module renames one-letter variables in order to free more tokens for the crusher, allowing further compression. This operation does not immediately alter the length of the code.
+
+
+Before :
+```javascript
+for (y=-10; y<10; ++y){
+	r=Math.floor(Math.sqrt(100-y*y));
+	for (x=-r;x<r;++x){
+		z=Math.sqrt(100-x*x-y*y);
+		p=Math.acos(y/10)*256/Math.PI;
+		t=Math.atan2(z,x);
+	}
+}
+```
+After :
+```javascript
+for (P=-10; P<10; ++P){
+	r=Math.floor(Math.sqrt(100-P*P));
+	for (M=-r;M<r;++M){
+		a=Math.sqrt(100-M*M-P*P);
+		I=Math.acos(P/10)*256/Math.PI;
+		t=Math.atan2(a,M);
+	}
+}
+```
+
 ## Inner clockwork
+
+
+###Discrimination between variables and keywords
+
+ASCII characters allowed as Javascript variable names are `_`, `$`, and the ranges `A-Z` and `a-z`. Unicode characters beyond the ASCII range are also allowed but not considered by the module. Digits are allowed in variable names except as the first character. 
+The algorithm only processes one-letter variables, longer ones are not renamed. As it first step, it identifies :
+- characters featured as part of keywords, built-in functions and object properties and methods.
+- characters used as one-letter variables
+
+Both lists are then considered to prepare processing. Specifically, characters that are present
+-A //in both lists, or protected// : are left untouched
+-B //in variable list only// : will get replaced in the following stage, unless they are explicitely protected. Each replacement frees a token.
+-C //in keyword list only// : are used to replace variables in the latter category
+-D //in neither of them// : will be used as tokens by the crusher. They may however be exchanged for other variables when optimizing blocks.
+
+In the example above :
+```javascript
+// variables are : p r t x y z
+// keywords are : Math floor sqrt acos PI atan2
+// characters in keywords are : I M P a c f h l n o q r s t
+//
+// (A) in both lists : r t
+// (B) in variables only : p x y z
+// (C) in keywords only : I M P a c f h l n o q s
+//
+```
+
+###Renaming to free tokens
+
+If there are enough replacement characters from category C, they are all swapped for characters from category B.
+Variables that are flagged "do not replace" (from the options) are protected from the process and thus never renamed. The flag is typically used to avoid altering variables that are defined outside the code - for instance by the shim - and used inside. 
+
+In the example above :
+```javascript
+// (B) contains 4 characters, which are replaced by 4 characters from (C)
+// p x y z  get replaced by  I M P a
+```
+
+###Renaming to minimize block count
+
+If the category C does not hold enough characters to replace all from category B, the module creates a character pool by aggregating categories B and D : said otherwise, all legit variable names that are not used in a keyword, and that would later become tokens if not used to name variables.
+Characters from that pool are then added to those from category C, until the size matches that of category B (the list of variables to rename), according to the following algorithm :
+- first, the characters are grouped in consecutive blocks, or ranges, such as A,B,C,D,F,G becoming [A-D] and [F-G]
+- blocks are ordered, shortest to longest
+- characters are then taken from the ordered blocks to use as replacement
+- if a character selected as a replacement is already used as a variable (in category B), then it is left unchanged. There is no point in renaming that variable to another name, then giving the name to another variable.
+
+The choice of one character instead of another will not alter the result from the crusher, as it lists all token used. One token will simply replace another one.
+However, it has an impact on the packer, which works on character ranges : longer blocks can squeeze more characters into a compact description. The packer uses the opposite order, longest to shortest.
+
+
+###Compatibility with other modules
+
+Variables used in the unpacking routines are also modified to match, as some demo code rely on having them initialized.
 
 ## Options
 || Parameter name || Type || Default || Effect ||
