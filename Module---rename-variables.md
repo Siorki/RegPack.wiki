@@ -33,7 +33,7 @@ for (P=-10; P<10; ++P){
 ## Inner clockwork
 
 
-###Discrimination between variables and keywords
+### Discrimination between variables and keywords
 
 ASCII characters allowed as Javascript variable names are `_`, `$`, and the ranges `A-Z` and `a-z`. Unicode characters beyond the ASCII range are also allowed but not considered by the module. Digits are allowed in variable names except as the first character. 
 The algorithm only processes one-letter variables, longer ones are not renamed. As it first step, it identifies :
@@ -41,13 +41,21 @@ The algorithm only processes one-letter variables, longer ones are not renamed. 
 - characters used as one-letter variables
 
 Both lists are then considered to prepare processing. Specifically, characters that are present
--A //in both lists, or protected// : are left untouched
--B //in variable list only// : will get replaced in the following stage, unless they are explicitely protected. Each replacement frees a token.
--C //in keyword list only// : are used to replace variables in the latter category
--D //in neither of them// : will be used as tokens by the crusher. They may however be exchanged for other variables when optimizing blocks.
+- (A) _in both lists, or protected_ : are left untouched
+- (B) _in variable list only_ : will get replaced in the following stage, unless they are explicitely protected. Each replacement frees a token.
+- (C) _in keyword list only_ : are used to replace variables in the latter category
+- (D) _in neither of them_ : will be used as tokens by the crusher. They may however be exchanged for other variables when optimizing blocks.
 
 In the example above :
 ```javascript
+for (y=-10; y<10; ++y){
+	r=Math.floor(Math.sqrt(100-y*y));
+	for (x=-r;x<r;++x){
+		z=Math.sqrt(100-x*x-y*y);
+		p=Math.acos(y/10)*256/Math.PI;
+		t=Math.atan2(z,x);
+	}
+}
 // variables are : p r t x y z
 // keywords are : Math floor sqrt acos PI atan2
 // characters in keywords are : I M P a c f h l n o q r s t
@@ -58,7 +66,7 @@ In the example above :
 //
 ```
 
-###Renaming to free tokens
+### Renaming to free tokens
 
 If there are enough replacement characters from category C, they are all swapped for characters from category B.
 Variables that are flagged "do not replace" (from the options) are protected from the process and thus never renamed. The flag is typically used to avoid altering variables that are defined outside the code - for instance by the shim - and used inside. 
@@ -67,9 +75,18 @@ In the example above :
 ```javascript
 // (B) contains 4 characters, which are replaced by 4 characters from (C)
 // p x y z  get replaced by  I M P a
+
+for (P=-10; P<10; ++P){                 // for (y=-10; y<10; ++y){
+	r=Math.floor(Math.sqrt(100-P*P));   //     r=Math.floor(Math.sqrt(100-y*y));
+	for (M=-r;M<r;++M){                 //     for (x=-r;x<r;++x){
+		a=Math.sqrt(100-M*M-P*P);       //         z=Math.sqrt(100-x*x-y*y);
+		I=Math.acos(P/10)*256/Math.PI;  //         p=Math.acos(y/10)*256/Math.PI;
+		t=Math.atan2(a,M);              //         t=Math.atan2(z,x);
+	}
+}
 ```
 
-###Renaming to minimize block count
+### Renaming to minimize block count
 
 If the category C does not hold enough characters to replace all from category B, the module creates a character pool by aggregating categories B and D : said otherwise, all legit variable names that are not used in a keyword, and that would later become tokens if not used to name variables.
 Characters from that pool are then added to those from category C, until the size matches that of category B (the list of variables to rename), according to the following algorithm :
