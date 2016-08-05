@@ -17,7 +17,7 @@ When given a string as input, RegPack performs a series of operations to shorten
 
 Preprocessing refactors the code to optimize for size and prepare for the packer. The output of this phase is still valid Javascript that can be executed as-is and is semantically equivalent to the original input.
  
-Packing performs lossless compression on the code, producing a string as output. It can only be executed after being unpacked : an short routine is appended that will decode it to the exact program that was provided as input.
+Packing performs lossless compression on the code, producing a string as output. It can only be executed after being unpacked : a short routine is appended that will decode it to the exact program that was provided as input.
 
 Each phase comprises several steps (or modules), whose execution is not necessarily linear and may incur branching. This is detailed further in the upcoming pages.
 
@@ -32,7 +32,7 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 * [Rename variables](Module - rename variables)
 
 [Packing](Packing)
-* Crusher
+* [Crusher](Crusher)
 * Packer, character class
 * Packer, negated character class
 
@@ -42,5 +42,5 @@ History and version contents
  
 ## Current scope
  
-This document was written in March - July 2016 and covers RegPack up to version 4.0.x.
+This document was written from March to August 2016 and covers RegPack up to version 4.0.x.
 Planned features for major version 5 are mentioned yet may not be covered in details.
