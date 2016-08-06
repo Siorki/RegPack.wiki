@@ -28,15 +28,15 @@ This search is performed only once at the beginning. Then each time a dictionary
 The main loop of the crusher iterates until the token list is exhausted, or nothing can be compressed further.
 Each dictionary entry has its score and gain computed :
 
-*Gain* is the number of bytes gained by replacing it with a token. All occurrences of the dictionary entry are replaced by a token (1 byte), then the token and the string of the entry are appended. The token will be listed again in the unpacking routine. Thus the gain is :
+**Gain** is the number of bytes gained by replacing it with a token. All occurrences of the dictionary entry are replaced by a token (1 byte), then the token and the string of the entry are appended. The token will be listed again in the unpacking routine. Thus the gain is :
 ```javascript
-gain = nb_occurrences * (entry_length - 1) /* replacement */ - (1 + entry_length) /* - 1
+gain = nb_occurrences * (entry_length - 1) /* replacement */ - (1 + entry_length) /* replacement table */ - 1 /* token list */
      = nb_occurrences * entry_length - nb_occurrences - entry_length - 2
 ```
 
-*Score* is computed from the gain, the entry length in bytes, the number of occurrences and factors given by the user as parameters.
+**Score** is computed from the gain, the entry length in bytes, the number of occurrences and factors given by the user as parameters.
 ```javascript
-score = gain_factor * factor + length_factor * entry_length + copies_factor * nb_occurrences
+score = gain_factor * gain + length_factor * entry_length + copies_factor * nb_occurrences
 ```
 
 The dictionary entry with the highest score is then assigned to the next token and replaced in the string. The token and entry are then appended to the string.
@@ -47,7 +47,7 @@ In case of a tie for the score, gains are compared. If gains are identical, the 
 
 The unpacking routine is appended to the string. It performs the inverse operations :
 - loops on all the tokens (explicitely listed in the string)
-- breaks the string on each occurrence of the token. Since the token and dictionary entry wer appended to the string after the replacement, the last substring is the entry
+- breaks the string on each occurrence of the token. Since the token and dictionary entry were appended to the string after the replacement, the last substring is the entry
 - rebuilds the string with the entry replacing the token
 Once all replacements are done, the original string is rebuilt. The routine then performs `eval()` on it. (or a variant thereof, if a preprocessor module has modified the behavior).
 
