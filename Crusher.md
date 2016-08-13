@@ -15,7 +15,9 @@ An initial token list is built, containing all ASCII characters in the range [1-
  - 34`"` and 39`'`, if one is present inside the input, the other one will be the delimiter (see also [issue #55](https://github.com/Siorki/RegPack/issues/55))
  - 92`\` requires escaping, so while it could be used, it would be a 2-byte token
 
- 
+[anchor test](#add-the-unpacking-routine)
+
+
 ###Build the dictionary
 
 Two loops iterate on all characters in the string, and on all possible substring lengths. Each substring is recorded in the dictionary, along with its number of occurrences (if 2 or more).
