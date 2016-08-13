@@ -15,7 +15,6 @@ An initial token list is built, containing all ASCII characters in the range [1-
  - 34`"` and 39`'`, if one is present inside the input, the other one will be the delimiter (see also [issue #55](https://github.com/Siorki/RegPack/issues/55))
  - 92`\` requires escaping, so while it could be used, it would be a 2-byte token
 
-[anchor test](#add-the-unpacking-routine)
 
 
 ###Build the dictionary
