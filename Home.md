@@ -33,12 +33,12 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 
 [Packing](Packing)
 * [Crusher](Crusher)
-* Packer, character class
-* Packer, negated character class
+* [Packer, character class](Packer - character class]
+* [Packer, negated character class](Packer, negated character class)
 
-Visualization tools (GUI-only)
+[Visualization tools](Visualization tools)
 
-History and version contents
+[History and version contents](History)
  
 ## Current scope
  
