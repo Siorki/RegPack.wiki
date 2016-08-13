@@ -9,7 +9,7 @@ This module uses a [character class](http://www.regular-expressions.info/charcla
 
 ###Unpacking considerations
 
-The unpacking routine from the crusher features a string containing all tokens used as replacement for dictionary entries, on which it iterates, replacing them one at a time.
+The [unpacking routine from the crusher](Crusher#add-the-unpacking-routine) features a string containing all tokens used as replacement for dictionary entries, on which it iterates, replacing them one at a time.
 The one from the packer uses a [regular expression](http://www.regular-expressions.info/tutorial.html) that performs the same task, but with subtle differences. On the nth iteration of the loop, instead of matching the nth token in the list, the regex will match the first token present in the string.
 
 The packing code is in charge of making sure that the character matched in the nth iteration is actually the nth token, and it achieves this result by enforcing two rules :
@@ -83,7 +83,7 @@ The packer builds a character class from the different ranges chosen as token :
 - ranges containing three characters or more only list their first and last member in ASCII order : `A-E`
 - the last range is only mentioned up to its actual use
 
-This is then turned into a regex and used in the unpacking routine the same way as in the crusher.
+This is then turned into a regex and used in the unpacking routine [the same way as in the crusher](Crusher#add-the-unpacking-routine).
 
 ```javascript
 // tokens are $@ABCDEFJKLMNOUVXYZ^_`
