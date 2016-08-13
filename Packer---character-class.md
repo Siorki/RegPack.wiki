@@ -3,14 +3,14 @@
 ##Principle
 
 The packer builds on the [crusher](Crusher)'s output, taking advantage of a regex to shorten the unpacking routine.
-This module uses a character class to represent all tokens as ranges, instead of listing them explicitely.
+This module uses a [character class](http://www.regular-expressions.info/charclass.html) to represent all tokens as ranges, instead of listing them explicitely.
 
 ##Inner clockwork
 
 ###Unpacking considerations
 
 The unpacking routine from the crusher features a string containing all tokens used as replacement for dictionary entries, on which it iterates, replacing them one at a time.
-The one from the packer uses a regular expression that performs the same task, but with subtle differences. On the nth iteration of the loop, instead of matching the nth token in the list, the regex will match the first token present in the string.
+The one from the packer uses a [regular expression](http://www.regular-expressions.info/tutorial.html) that performs the same task, but with subtle differences. On the nth iteration of the loop, instead of matching the nth token in the list, the regex will match the first token present in the string.
 
 The packing code is in charge of making sure that the character matched in the nth iteration is actually the nth token, and it achieves this result by enforcing two rules :
 - first, each dictionary entry and the corresponding token are prepended to the string, instead of appended. This will ensure that the match is done on the token, not on the string contents.
@@ -54,7 +54,7 @@ The packer thus build a graph of all the replacement strings with the relation "
 
 ###Prepare token ranges
 
-The gain obtained with RegPack v1 over JsCrush comes exclusively from the representation of the tokens as ranges in a character class, which is more compact than listing them explicitely. _Although this sometimes does not offset the fact that the unpacking routine is a few bytes longer for the packer. In such a case, the crusher wins._
+The gain obtained with RegPack v1 over [JsCrush](http://www.iteral.com/jscrush) comes exclusively from the representation of the tokens as ranges in a character class, which is more compact than listing them explicitely. _Although this sometimes does not offset the fact that the unpacking routine is a few bytes longer for the packer. In such a case, the crusher wins._
 
 The packer lists available tokens from ASCII characters not present in the uncompressed input, identifying ranges of consecutive characters as it goes. Compared to the similar algorithm run by the crusher, there are subtle differenes in forbidden characters :
 - 10`<LF>` and 13`<CR>` are banned as tokens, however they can be listed in a range as long as they do not start nor end it : since they cannot be part of the string, the regex will never trigger on them, and writing [1-31] is shorter than [1-9,10-12,14-31] yet equivalent to it for the packer's purposes.
