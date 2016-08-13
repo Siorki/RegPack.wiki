@@ -1,0 +1,108 @@
+#Regex packer - character class
+
+##Principle
+
+The packer builds on the [crusher](Crusher)'s output, taking advantage of a regex to shorten the unpacking routine.
+This module uses a character class to represent all tokens as ranges, instead of listing them explicitely.
+
+##Inner clockwork
+
+###Unpacking considerations
+
+The unpacking routine from the crusher features a string containing all tokens used as replacement for dictionary entries, on which it iterates, replacing them one at a time.
+The one from the packer uses a regular expression that performs the same task, but with subtle differences. On the nth iteration of the loop, instead of matching the nth token in the list, the regex will match the first token present in the string.
+
+The packing code is in charge of making sure that the character matched in the nth iteration is actually the nth token, and it achieves this result by enforcing two rules :
+- first, each dictionary entry and the corresponding token are prepended to the string, instead of appended. This will ensure that the match is done on the token, not on the string contents.
+
+```javascript
+// Example : 
+input_string     = "abc123cba123ccba123acb123cba";
+token            = "Z";
+dictionary_entry = "123"; // replaced by the token
+
+crusher_output =  "abcZcbaZccbaZacbZcba" + "Z" + "123"; // the token declaration is the last Z in the string
+packer_output  =  "123" + "Z" + "abcZcbaZccbaZacbZcba";	// the token declaration is the first Z in the string
+```
+
+- second, the current dictionary entry may not contain any other token, otherwise the regex would trigger on the token inside the string, instead of the one declared right after.
+The crusher frequently defines some dictionary entries that are substrings of other entries, recursively compressing them in both the string and the replacement table. Continuing the example above, the string `"Zc"`, equivalent of uncompressed `"123c"` can itself be shortened into a token :
+
+```javascript
+input_string     = "abc123cba123ccba123acb123cba";
+
+// first iteration
+token            = "Z";
+dictionary_entry = "123"; // replaced by the token Z
+crusher_output =  "abcZcbaZccbaZacbZcba" + "Z" + "123"; 
+packer_output  =  "123" + "Z" + "abcZcbaZccbaZacbZcba"
+
+// second iteration
+token            = "Y";
+dictionary_entry = "Zc"; // replaced by the token Y
+crusher_output =  "abcYbaYcbaZacbYbaZ123" + "Y" + "Zc";
+packer_output  =  "Zc" + "Y" + "123ZabcYbaYcbaZacbYba"
+```
+The unpacking routine iterates in the reverse order, first identifying `Y` as a replacement for the string `"Zc"` and performing the replacement in the whole string. However, this is not suitable for the regex, which would trigger on the `Z` inside the entry, instead of the `Y` declaring the token.
+The packer avoids this situation entirely by reordering the dictionary entries.
+
+###Build the dictionary dependency graph
+
+As seen above, upon unpacking, the replacement string (dictionary entry) may not contain any token. That is, the original dictionary entry may not contain any other entry. Or if it does, that second, shorter entry must have been decoded first (and thus no longer be encoded by a token).
+The packer thus build a graph of all the replacement strings with the relation "is a substring of". Since that relation is transitive, the result is a disconnected, [acyclic directed graph](http://mathworld.wolfram.com/AcyclicDigraph.html), also known as a [forest](http://mathworld.wolfram.com/Forest.html).
+
+
+###Prepare token ranges
+
+The gain obtained with RegPack v1 over JsCrush comes exclusively from the representation of the tokens as ranges in a character class, which is more compact than listing them explicitely. _Although this sometimes does not offset the fact that the unpacking routine is a few bytes longer for the packer. In such a case, the crusher wins._
+
+The packer lists available tokens from ASCII characters not present in the uncompressed input, identifying ranges of consecutive characters as it goes. Compared to the similar algorithm run by the crusher, there are subtle differenes in forbidden characters :
+- 10`<LF>` and 13`<CR>` are banned as tokens, however they can be listed in a range as long as they do not start nor end it : since they cannot be part of the string, the regex will never trigger on them, and writing [1-31] is shorter than [1-9,10-12,14-31] yet equivalent to it for the packer's purposes.
+- 34`"` and 39`'` are not allowed as tokens for the same reason as in the crusher
+- 92`\` and 93`]` are currently forbidden as tokens since they have to be escaped in a character class. (see issue #47)
+
+Ranges are then sorted, longest to shortest. Tokens will be chosen in that order, ensuring the most compact representation.
+
+
+###Replace dictionary entries with tokens
+
+The packer traverses the graph, choosing at each iteration a node with [outdegree](http://mathworld.wolfram.com/Outdegree.html) 0 (that is, a string that is not a substring of any other dictionary entry), compressing it into a token, then removing it from the graph.
+This algorithm ensures that replacement strings that are substrings of other dictionary entries are packed last, and therefore unpacked first. Following that any string will be unpacked only after other entries it contains have already been expanded.
+Among all nodes which qualify, the one picked in an iteration is the one with the best `score`, using the same calculations as in the crusher.
+
+
+
+Using a different order changes the contents of the packed string, yet does not alter its total length. However the gain from the individual replacements can change in that zero-sum game. In extreme cases, the gain from a given dictionary entry can become zero, or even negative. The packer handles that situation by skipping the entry entirely.
+
+Tokens are picked from the ordered ranges, characters 10`<LF>` and 13`<CR>` are skipped. 
+
+###Add the unpacking routine
+
+The packer builds a character class from the different ranges chosen as token :
+- one or two-character ranges are explicitely listed : `A` , `AB`. If the hyphen `-` is one of those characters, it is placed at the beginning of the character class to avoid any confusion
+- ranges containing three characters or more only list their first and last member in ASCII order : `A-E`
+- the last range is only mentioned up to its actual use
+
+This is then turned into a regex and used in the unpacking routine the same way as in the crusher.
+
+```javascript
+// tokens are $@ABCDEFJKLMNOUVXYZ^_`
+for ( _='compressed input' ; G=/[@-FJ-OX-Z^-`UV$]/.exec(_) ; )
+	with(_.split(G))_=join(shift());
+eval(_);
+```	
+
+##Options
+|| Parameter name || Type || Default || Effect ||
+|| crushGainFactor || integer || 1 || gain factor in score computation || 
+|| crushLengthFactor || integer || 0 || length factor in score computation || 
+|| crushCopiesFactor || integer || 0 || occurrence count factor in score computation || 
+|| crushTiebreakerFactor || integer || 1 (most occurrences) || positive for count, negative for length || 
+
+The packer shares the same options as the crusher, and uses them for the same purpose.
+
+##Implementation
+
+The module is implemented by the method `RegPack.packToRegexpCharClass()`.
+
+The private method `RegPack.clear()` removes a node from the dictionary entries dependency graph, and is only called when the matching entry has a negative gain.
