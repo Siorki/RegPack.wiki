@@ -31,7 +31,7 @@ c.rotate(Math.cos(t/50));
 r = c.cR(0, 0, 256, 0, t, 25);
 ```
 
-It also features an improvement [link to #21] designed by @xem and @subzey to hash both methods and properties. Instead of pointing to the original method, the alias contains its name as a string. Accessing the original is achieved using the object member operator. With the same hashing function as above, `c.fy` contains `"fillStyle"`, and is evaluated using `c[c.fy]`.
+It also features [an improvement](../../issues/21) designed by @xem and @subzey to hash both methods and properties. Instead of pointing to the original method, the alias contains its name as a string. Accessing the original is achieved using the object member operator. With the same hashing function as above, `c.fy` contains `"fillStyle"`, and is evaluated using `c[c.fy]`.
 Our initial example gets shortened to :
 
 ```javascript
@@ -159,12 +159,13 @@ Node.js does not come with built-in implementation of 2D, WebGL nor Audio contex
 
 
 ## Options
-|| Parameter name || Type || Default || Effect ||
-|| hash2DContext || boolean || false || enable or disable hashing for 2D contexts || 
-|| hashWebGLContext || boolean || false || enable or disable hashing for WebGL contexts || 
-|| hashAudioContext || boolean || false || enable or disable hashing for AudioContexts || 
-|| contextType || integer || 0 || Type of preset context, 0 for 2D, 1 for WebGL ||
-|| contextVariableName || boolean or String || false || variable containing the preset context, or false || 
+| Parameter name | Type | Default | Effect |
+|----------------|:----:|:-------:|--------|
+| `hash2DContext` | boolean | `false` | enable or disable hashing for 2D contexts |
+| `hashWebGLContext` | boolean | `false` | enable or disable hashing for WebGL contexts |
+| `hashAudioContext` | boolean | `false` | enable or disable hashing for AudioContexts |
+| `contextType` | integer | `0` | Type of preset context, 0 for 2D, 1 for WebGL |
+| `contextVariableName` | boolean or String | `false` | variable containing the preset context, or false |
 
 Contexts may be defined outside of the input code, as is done by the js1k shim (`c` for 2D or `g` for WebGL).
 Define the preset to let the module know of the context.
