@@ -14,12 +14,12 @@ Modules are run in the following order. Each one can be enabled or disabled thro
 
 ### [Define environment](Module - define environment)
 
-Removes the occurrences of Math within the code, to replace them with an encaspulation of the final evaluation with(Math).
+Removes the occurrences of `Math` within the code, to replace them with an encaspulation of the final evaluation `with(Math)`.
 Incurs a large performance penalty.
 
 ### [Wrap with setInterval()](Module - wrap with setInterval)
 
-Reorganizes the code to combine initialization and main loop into a single block, that will be executed with setInterval() instead of eval().
+Reorganizes the code to combine initialization and main loop into a single block, that will be executed with `setInterval()` instead of `eval()`.
 Incurs a slight performance penalty.
 
 ### [Hash contexts](Module - hash contexts)
@@ -41,5 +41,5 @@ When several branches are created, only the one with the smallest packed size is
 
 ## Implementation
 
-The class ShapeShifter is in charge of all preprocessing operations.
-The main entry point is ShapeShifter.preprocess()
+The class `ShapeShifter` is in charge of all preprocessing operations.
+The main entry point is `ShapeShifter.preprocess()`.
