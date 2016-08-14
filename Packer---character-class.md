@@ -93,13 +93,14 @@ eval(_);
 ```	
 
 ##Options
-|| Parameter name || Type || Default || Effect ||
-|| crushGainFactor || integer || 1 || gain factor in score computation || 
-|| crushLengthFactor || integer || 0 || length factor in score computation || 
-|| crushCopiesFactor || integer || 0 || occurrence count factor in score computation || 
-|| crushTiebreakerFactor || integer || 1 (most occurrences) || positive for count, negative for length || 
+| Parameter name | Type | Default | Effect |
+|----------------|------|:-------:|--------|
+| `crushGainFactor` | integer | `1` | gain factor in score computation |
+| `crushLengthFactor` | integer | `0` | length factor in score computation |
+| `crushCopiesFactor` | integer | `0` | occurrence count factor in score computation |
+| `crushTiebreakerFactor` | integer | `1` | tiebreaker : >0 for occurrences, <0 for length |
 
-The packer shares the same options as the crusher, and uses them for the same purpose.
+The packer shares the [same options as the crusher](Crusher#options), and uses them for the [same purpose](Crusher#replace-dictionary-entries-with-tokens).
 
 ##Implementation
 
