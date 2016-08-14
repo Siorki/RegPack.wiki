@@ -104,9 +104,10 @@ However, it has an impact on the packer, which works on character ranges : longe
 Variables used in the unpacking routines are also modified to match, as some demo code rely on having them initialized.
 
 ## Options
-|| Parameter name || Type || Default || Effect ||
-|| reassignVars || boolean || false || enable or disable variable renaming || 
-|| varsNotReassigned || string or array || "a b c d g" || variables protected from renaming || 
+| Parameter name | Type | Default | Effect |
+|----------------|:----:|:-------:|--------|
+| `reassignVars` | boolean | `false` | enable or disable variable renaming |
+| `varsNotReassigned` | string or array | `"a b c d g"` | variables protected from renaming |
 
 Only one-letter variables may be protected from renaming.
 Both string and array are accepted as value for the parameter. Any separator is allowed in a string, including no separator at all. `"abcdg"`, `"a b c d g"`, `"a/bc;d g"` and `['a', 'b', 'c', 'd', 'g']` are all equivalent.
