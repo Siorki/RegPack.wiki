@@ -75,9 +75,10 @@ Since these instructions should be executed only once, they need to be inserted 
 
 
 ## Options
-|| Parameter name || Type || Default || Effect ||
-|| wrapInSetInterval || boolean || false || enable or disable the module || 
-|| timeVariableName || String || "" || name of the variable representing time || 
+| Parameter name | Type | Default | Effect |
+|----------------|:----:|:-------:|--------|
+| `wrapInSetInterval` | boolean | `false` | enable or disable the module |
+| `timeVariableName` | String | `""` | name of the variable representing time |
 
 If the variable name is empty, the module will create a new variable instead.
 
