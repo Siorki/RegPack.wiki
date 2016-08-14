@@ -12,22 +12,22 @@ It is composed of several modules run in sequence. The execution flow is however
 
 Modules are run in the following order. Each one can be enabled or disabled through the settings.
 
-### Define environment
+### [Define environment](Module - define environment)
 
 Removes the occurrences of Math within the code, to replace them with an encaspulation of the final evaluation with(Math).
 Incurs a large performance penalty.
 
-### Wrap with setInterval()
+### [Wrap with setInterval()](Module - wrap with setInterval)
 
 Reorganizes the code to combine initialization and main loop into a single block, that will be executed with setInterval() instead of eval().
 Incurs a slight performance penalty.
 
-### Hash contexts
+### [Hash contexts](Module - hash contexts)
 
 Shortens methods' and properties' names inside 2D, GL and Audio contexts. Also replaces GL constants with their numerical values.
 Produces multiple outputs, with all combinations of contexts found in the code.
 
-### Rename variables
+### [Rename variables](Module - rename variables)
 
 Rename some one-letter variables to free extra tokens for the packer.
 Does not immediately shorten the code, but may improve the compression by increasing the dictionary size.
