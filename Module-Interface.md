@@ -92,11 +92,13 @@ Crusher and packer stages modify that value to the packed string.
 Elements of the PackerData are used to build the unpacking routine.
 The following examples illustrate how these elements are put together.
 
-|`for(_)=`|packedCodeVarName|`for(j)=`||
+| example 1 | PackerData member used | example 2 | 
+|-----------|---------------|-----------|
+| `for(_)=` | packedCodeVarName | `for(j)=` |
 |`"packedCode"`|result|`"packedCode"`|
 |`;G=/[tokens]/.exec(_);)with(_.split(G))`|packedCodeVarName|`;G=/[tokens]/.exec(j);)with(j.split(G)))`|
 |`_=join(shift(t=0))`;|wrappedInit|`j=join(shift());`|
-| |environment|`with(Math)`|
+|(empty)|environment|`with(Math)`|
 |`setInterval(_,20)`|interpreterCall|`eval(_)`|
 
 
