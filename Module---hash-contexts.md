@@ -128,7 +128,7 @@ Tested functions are :
 
 `w[x]` returns the x.th character of the string `w` (the method name) if `x` is lower than the string length, or `undefined` if beyond. As a consequence, the hash function `w[0]+w[6]` will turn `"arc"` into `"aundefined"`. A safeguard reverts to the original function name if the hashed one is longer.
 
-Hash functions such as `w[x]+[w[y]]` //(notice the extra square brackets around the second member)// work around this behavior, as `[undefined]` is coerced to an empty string. `w[0]+[w[6]]` will thus turn `"arc"` into `"a"`.
+Hash functions such as `w[x]+[w[y]]` _(notice the extra square brackets around the second member)_ work around this behavior, as `[undefined]` is coerced to an empty string. `w[0]+[w[6]]` will thus turn `"arc"` into `"a"`.
 
 Collisions happen when two different methods or properties are hashed to the same string. The hashing loop will overwrite the string, matching it to the latest method in order. However, the order of methods upon iterating the context is different among browsers, so it is unsafe to assume which method will come after the other one. In case of a collision, the original method names are therefore kept.
 
@@ -136,7 +136,7 @@ Collisions happen when two different methods or properties are hashed to the sam
 ### Context references - compatibility with Node.js
 
 When the module is run inside a browser, an instance of a context of the same type is used as a reference to list all the existing methods and properties.
-To maintain a browser-agnostic environment and detect a collision that could happen within another browser, the following methods are added to the list, for 2D browsers only(see also issue #20)
+To maintain a browser-agnostic environment and detect a collision that could happen within another browser, the following methods are added to the list, for 2D browsers only (see also [issue #20](https://github.com/Siorki/RegPack/issues/20)).  
 As of today, the methods are the same amongst browsers for WebGL and Audio contexts.
 
 ```javascript
