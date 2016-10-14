@@ -47,7 +47,7 @@ In case of a tie for the score, gains are compared. If gains are identical, the 
 ###Add the unpacking routine
 
 The unpacking routine is appended to the string. It performs the inverse operations :
-- loops on all the tokens (explicitely listed in the string)
+- loops on all the tokens, explicitely listed in the string. If [ES6 is enabled](https://github.com/Siorki/RegPack/issues/54), a `for .. of` loop is used instead of `for .. in`, [gaining 6 bytes](https://github.com/Siorki/RegPack/issues/53).
 - breaks the string on each occurrence of the token. Since the token and dictionary entry were appended to the string after the replacement, the last substring is the entry
 - rebuilds the string with the entry replacing the token
 Once all replacements are done, the original string is rebuilt. The routine then performs `eval()` on it. (or a variant thereof, if a preprocessor module has modified the behavior).
@@ -60,6 +60,7 @@ Once all replacements are done, the original string is rebuilt. The routine then
 | `crushLengthFactor` | integer | `0` | length factor in score computation |
 | `crushCopiesFactor` | integer | `0` | occurrence count factor in score computation |
 | `crushTiebreakerFactor` | integer | `1` | tiebreaker : >0 for occurrences, <0 for length |
+| `useES6` | boolean | `true` | enable or disable [ES6 features](https://github.com/Siorki/RegPack/issues/54) |
 
 
 ##Implementation
