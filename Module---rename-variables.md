@@ -36,7 +36,7 @@ for (P=-10; P<10; ++P){
 ### Discrimination between variables and keywords
 
 ASCII characters allowed as Javascript variable names are `_`, `$`, and the ranges `A-Z` and `a-z`. Unicode characters beyond the ASCII range are also allowed but not considered by the module. Digits are allowed in variable names except as the first character. 
-The algorithm only processes one-letter variables, longer ones are not renamed. As it first step, it identifies :
+The algorithm only processes one-letter variables, longer ones are not renamed. As its first step, it identifies :
 - characters featured as part of keywords, built-in functions and object properties and methods.
 - characters used as one-letter variables
 
@@ -95,8 +95,8 @@ Characters from that pool are then added to those from category C, until the siz
 - characters are then taken from the ordered blocks to use as replacement
 - if a character selected as a replacement is already used as a variable (in category B), then it is left unchanged. There is no point in renaming that variable to another name, then giving the name to another variable.
 
-The choice of one character instead of another will not alter the result from the crusher, as it lists all token used. One token will simply replace another one.
-However, it has an impact on the packer, which works on character ranges : longer blocks can squeeze more characters into a compact description. The packer uses the opposite order, longest to shortest.
+The choice of one character instead of another will not alter the result from the [crusher](Crusher), as it lists all tokens used. One token will simply replace another one.
+However, it has an impact on the [packer](Packer---character-class), which works on character ranges : longer blocks can squeeze more characters into a compact description. The packer uses the opposite order, longest to shortest.
 
 
 ###Compatibility with other modules
