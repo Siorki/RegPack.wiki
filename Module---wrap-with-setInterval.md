@@ -54,11 +54,11 @@ If a time variable is provided, its declaration is stripped from the initializat
 `time=a=b=0;` and `a=b=time=0` both become `a=b=0`.  
 `a[time=0]` becomes `a[0]`.  
 
-If no time variable is provided, the module chooses an unused name through the method `allocateNewVariable()`, reusing a principle from the module Rename Variables.
-Any character used in a built-in keyword or function name, yet with no one-letter variable by this name, is picked first.
+If no time variable is provided, the module chooses an unused name through the method `allocateNewVariable()`, reusing a principle from the module [Rename Variables](Module---rename-variables).
+Any character used in a built-in keyword or function name, yet with no one-letter variable by this name, is picked first[
 If there is none, any allowed character not already used as a variable is selected. Barring this, the first available two-letter combination is kept.
 
-To account for the fact that the time variable is not incremented by the original code, the conditional statement is modified to read `if(!time++)` instead of `if!(time)` so it does not execute on subsequent loops.
+To account for the fact that the time variable is not incremented by the original code, the conditional statement is modified to read `if(!time++)` instead of `if(!time)` so it does not execute on subsequent loops.
 
 
 ### Refactor into a single loop
@@ -69,9 +69,14 @@ Adaptation of the unpacking routine is stored into the PackerData. This features
 Other modules run afterwards - such as the one hashing context methods - can add instructions at the beginning of the code.
 Since these instructions should be executed only once, they need to be inserted at the beginning of the conditional statement instead. The appropriate offset is stored in the PackerData to be reused by these modules.
 
+### ES6 Support
 
+From RegPack v5.0 on, the module recognizes ES6 syntaxes for function declaration : 
+ - [Arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) : `()=>{ /* main loop */ }` or  `t=>{ /* main loop */ }` (see [#44](https://github.com/Siorki/RegPack/issues/44))
+ - [Default parameters](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Functions/default_parameters) : `function(x,y=0,z=1){ /* main loop */}` (see [#56](https://github.com/Siorki/RegPack/issues/56))
+ - Both combined : `(x,y=0,z=1)=>{ /* main loop */}`
 
-
+Support for these is active even though the parameter `useES6` is set to `false`.
 
 
 ## Options
@@ -81,6 +86,7 @@ Since these instructions should be executed only once, they need to be inserted 
 | `timeVariableName` | String | `""` | name of the variable representing time |
 
 If the variable name is empty, the module will create a new variable instead.
+
 
 ## Implementation
 
