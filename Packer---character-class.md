@@ -59,9 +59,14 @@ The gain obtained with RegPack v1 over [JsCrush](http://www.iteral.com/jscrush) 
 The packer lists available tokens from ASCII characters not present in the uncompressed input, identifying ranges of consecutive characters as it goes. Compared to the similar algorithm run by the crusher, there are subtle differenes in forbidden characters :
 - 10`<LF>` and 13`<CR>` are banned as tokens, however they can be listed in a range as long as they do not start nor end it : since they cannot be part of the string, the regex will never trigger on them, and writing [1-31] is shorter than [1-9,10-12,14-31] yet equivalent to it for the packer's purposes.
 - 34`"` and 39`'` are not allowed as tokens for the same reason as in the crusher
-- 92`\` and 93`]` are currently forbidden as tokens since they have to be escaped in a character class. (see issue #47)
+- 92`\` and 93`]` are allowed [since RegPack v5](https://github.com/Siorki/RegPack/issues/47). They need to be escaped in a character class.
 
-Ranges are then sorted, longest to shortest. Tokens will be chosen in that order, ensuring the most compact representation.
+Ranges are then sorted : 
+ - longest to shortest
+ - when tied for length, non escaped characters first (shortest representation in char class)
+ - when tied again, readable characters (32-126) first 
+
+Tokens will be chosen in that order. 
 
 
 ###Replace dictionary entries with tokens
@@ -79,11 +84,25 @@ Tokens are picked from the ordered ranges, characters 10`<LF>` and 13`<CR>` are 
 ###Add the unpacking routine
 
 The packer builds a character class from the different ranges chosen as token :
-- one or two-character ranges are explicitely listed : `A` , `AB`. If the hyphen `-` is one of those characters, it is placed at the beginning of the character class to avoid any confusion
+- one or two-character ranges are explicitely listed : `A` , `AB`. If the hyphen `-` is one of those characters, it is placed at the beginning of the character class to avoid any confusion.
 - ranges containing three characters or more only list their first and last member in ASCII order : `A-E`
 - the last range is only mentioned up to its actual use
+- the caret `^` may not begin the first range, as it would be mistaken for a negated class. In such a case, it is pushed to second position.
 
-This is then turned into a regex and used in the unpacking routine [the same way as in the crusher](Crusher#add-the-unpacking-routine).
+Escaped characters are replaced by any leftover tokens, if the replacement actually shortens the character class by removing the escape character `\`, as in the example below : 
+```javascript
+// Before replacement
+// Ranges are \-b and 0-4. The latter is used up to 2 only
+G=/[\\-b0-2]/;
+
+// After replacement
+// Ranges are ^-b and 0-4. 3 and 4 replace \ and ].
+// Order is reversed so that the class does not begin with ^
+G=/[0-4^-b]/;
+```
+
+
+These ordered ranges are put together into a regex and used in the unpacking routine [the same way as in the crusher](Crusher#add-the-unpacking-routine).
 
 ```javascript
 // tokens are $@ABCDEFJKLMNOUVXYZ^_`
@@ -104,6 +123,6 @@ The packer shares the [same options as the crusher](Crusher#options), and uses t
 
 ##Implementation
 
-The module is implemented by the method `RegPack.packToRegexpCharClass()`.
+The module is implemented by the method `RegPack.packToRegexpCharClass()`, using the class `StringHelper` to operate on character classes.
 
 The private method `RegPack.clear()` removes a node from the dictionary entries dependency graph, and is only called when the matching entry has a negative gain.
