@@ -29,6 +29,7 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 * [Define environment](Module - define environment)
 * [Wrap with setInterval](Module - wrap with setInterval)
 * [Hash contexts](Module - hash contexts)
+* [Quote strings](Module - quote strings)
 * [Rename variables](Module - rename variables)
 
 [Packing](Packing)
@@ -42,5 +43,5 @@ Each phase comprises several steps (or modules), whose execution is not necessar
  
 ## Current scope
  
-This document was written from March to August 2016 and covers RegPack up to version 4.0.x.
-Planned features for major version 5 are mentioned yet may not be covered in details.
+This document was written from March 2016 on and covers RegPack up to version 4.0.x.
+Features for major version 5 are progressively added along with the matching code base.
