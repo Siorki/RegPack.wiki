@@ -63,7 +63,7 @@ To account for the fact that the time variable is not incremented by the origina
 
 ### Refactor into a single loop
 
-The initialization block is then wrapped into the conditional statement, and the main loop is appended afterwards.
+The initialization block - if any, see [#72](https://github.com/Siorki/RegPack/issues/72) - is then wrapped into the conditional statement, and the main loop is appended afterwards.
 Adaptation of the unpacking routine is stored into the PackerData. This features the use of `setInterval(code, delay)` instead of `eval(code)` and the initial assignment of the time variable.
 
 Other modules run afterwards - such as the one hashing context methods - can add instructions at the beginning of the code.
