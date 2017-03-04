@@ -27,6 +27,10 @@ Incurs a slight performance penalty.
 Shortens methods' and properties' names inside 2D, GL and Audio contexts. Also replaces GL constants with their numerical values.
 Produces multiple outputs, with all combinations of contexts found in the code.
 
+### [Quote strings](Module - quote strings)
+
+Optimizes the choice of string delimiters, both inside the code and for the final packed string, in order to minimize the need for escaping and thus save bytes.
+
 ### [Rename variables](Module - rename variables)
 
 Rename some one-letter variables to free extra tokens for the packer.
