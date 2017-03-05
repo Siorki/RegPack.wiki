@@ -58,7 +58,7 @@ The gain obtained with RegPack v1 over [JsCrush](http://www.iteral.com/jscrush) 
 
 The packer lists available tokens from ASCII characters not present in the uncompressed input, identifying ranges of consecutive characters as it goes. Compared to the similar algorithm run by the crusher, there are subtle differenes in forbidden characters :
 - 10`<LF>` and 13`<CR>` are banned as tokens, however they can be listed in a range as long as they do not start nor end it : since they cannot be part of the string, the regex will never trigger on them, and writing [1-31] is shorter than [1-9,10-12,14-31] yet equivalent to it for the packer's purposes.
-- 34`"` and 39`'` are not allowed as tokens for the same reason as in the crusher
+- among 34`"`, 39`'` and 96 `` ` ``, the one [reserved to wrap the packed string](Module - quote strings) is excluded, the other two are allowed as tokens.
 - 92`\` and 93`]` are allowed [since RegPack v5](https://github.com/Siorki/RegPack/issues/47). They need to be escaped in a character class.
 
 Ranges are then sorted : 
