@@ -3,7 +3,7 @@
 ## Principle
 
 The crusher algorithm looks for ASCII characters that are not used inside the code and use them as tokens to replace longer, redundant strings. 
-Typical code uses a large part of the ASCII set, and the crusher usually runs out of tokens before all strings can be compressed.
+Typical code uses a large part of the ASCII set, and the crusher frequently runs out of tokens before all strings can be compressed.
 This module renames one-letter variables in order to free more tokens for the crusher, allowing further compression. This operation does not immediately alter the length of the code.
 
 
@@ -102,6 +102,7 @@ However, it has an impact on the [packer](Packer---character-class), which works
 ###Compatibility with other modules
 
 Variables used in the unpacking routines are also modified to match, as some demo code rely on having them initialized.
+Starting with RegPack v5.0.0, no replacement is performed inside strings.
 
 ## Options
 | Parameter name | Type | Default | Effect |
