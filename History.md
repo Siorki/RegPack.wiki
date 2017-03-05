@@ -50,5 +50,9 @@ It also elaborates on preprocessing :  [Aliasing](Module---hash-contexts) can al
 ---
 
 ## v5
-This version is currently in development.
+- 5.0.0, Feb. 2017
+- 5.0.1, Feb. 2017
 
+![RegPack v5](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/workflow_history_v5.png)
+
+The fifth revision brings support for ES6 (arrow function, `for..of` loop, tagged template literals), a [module](Module - quote strings) that optimizes the choice of string quotes, and the thermal view in browser environment.
