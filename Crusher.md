@@ -12,7 +12,7 @@ Its implementation is based on the algorithms developed by Aivo Paas for [JsCrus
 
 An initial token list is built, containing all ASCII characters in the range [1-126] that are not present in the input string, with the exception of the following characters that are banned from becoming tokens :
  - 10`<LF>` and 13`<CR>` that [cannot appear unescaped](http://stackoverflow.com/questions/4715929/javascript-crlf-will-break-string) in a [string literal](http://www.ecma-international.org/ecma-262/6.0/#sec-literals-string-literals)
- - 34`"` and 39`'`, if one is present inside the input, the other one will be the delimiter (see also [issue #55](https://github.com/Siorki/RegPack/issues/55))
+- among 34`"`, 39`'` and 96 `` ` ``, the one [reserved to wrap the packed string](Module - quote strings) is excluded, the other two are allowed as tokens.
  - 92`\` requires escaping, so while it could be used, it would be a 2-byte token
 
 
