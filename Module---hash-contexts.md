@@ -70,9 +70,10 @@ If the input code contains several types of contexts, the number of branches wil
 ### Identifying contexts
 
 The module first identifies the contexts inside the code. Options can be set to ignore - and therefore leave unchanged - each type of context:
-- 2D contexts declaration are recognized by looking for the string `getContext("2d")`
-- GL contexts declaration are recognized by looking for the strings `getContext("webgl")`, `getContext("experimental-webgl")`, or a combination thereof. 
-- AudioContext declaration is a bit more complex. Both `new AudioContext` and `new webkitAudioContext` are recognized. Code attempting to create both and using whichever returns a value is commonly seen, so combinations using `|` are also accepted.
+- **2D contexts** declaration are recognized by looking for the string `getContext("2d")`
+- **GL contexts** declaration are recognized by looking for the strings `getContext("webgl")`, `getContext("experimental-webgl")`, or a combination thereof. 
+- **AudioContext** declaration is a bit more complex. Both `new AudioContext` and `new webkitAudioContext` are recognized. Code attempting to create both and using whichever returns a value is commonly seen, so combinations using `|` are also accepted.
+- [Tagged template literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) syntax such as ``getContext`2d` `` is also supported (see [#63](https://github.com/Siorki/RegPack/issues/63))
 
 For all identified contexts, the name of the variables containing them are stored. Some competitions such as js1k provide a shim, which is a web page with a pre-defined environment where the code will be run. The environment may already contain a context, which is added to the list if the option `contextVariableName` is set.
 
@@ -83,7 +84,7 @@ The different algorithms are then run on 2D contexts, WebGL contexts and AudioCo
 
 Hashing is performed on all contexts of the same type at once. The same hash function will be used for all of them, so that the can be intialized in the same loop.
 
-First, all methods from those contexts actually used in the input code are listed. (Methods and properties in the second algorithm).
+First, all methods from those contexts actually used in the input code are listed. (Methods and properties in the  second algorithm).
 Then, all hash functions are tested against this subset as described below. The byte gain obtained by replacing name by their hashes is then measured, subtracting the length of the initial loop. Methods called multiple times are only counted once, as it is assumed that duplicates will be flattened out by the packer.
 
 The function with the best gain is kept, and the replacement performed on the code. The initialization loop is then inserted at the declaration of the last context, or at the beginning (`PackerData.initialDeclarationOffset`) if using only a context from the shim.
