@@ -14,7 +14,7 @@ Depending on the character set used by the input code, the result can either be 
 The module first discriminates ASCII characters between :
 - those present in the uncompressed code, which will be represented as ranges (that will be explicitely excluded by the character class)
 - those forbidden as tokens : 10`<LF>`, 13`<CR>`, and the [packed string delimiter](Module Interface#packedStringDelimiter)
-- token candidates, [including 92`\` and 93`]`](https://github.com/Siorki/RegPack/issues/47).
+- token candidates, [including](https://github.com/Siorki/RegPack/issues/47) 92`\` and 93`]`.
 
 It is known from the former stage exactly how many tokens are needed. The module will choose that many from the candidates, leaving others as, unused characters.
 
