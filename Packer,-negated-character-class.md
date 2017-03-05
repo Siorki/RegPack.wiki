@@ -13,8 +13,8 @@ Depending on the character set used by the input code, the result can either be 
 
 The module first discriminates ASCII characters between :
 - those present in the uncompressed code, which will be represented as ranges (that will be explicitely excluded by the character class)
-- those forbidden as tokens : 10`<LF>`, 13`<CR>`, 34`"`, 39`'` and 92`\`, for the same reasons as before. However 93`]` is allowed here : since tokens are not showing in the character class (only nontokens are), its need for escaping is not an issue.
-- token candidates
+- those forbidden as tokens : 10`<LF>`, 13`<CR>`, and the [packed string delimiter](Module Interface#packedStringDelimiter)
+- token candidates, [including 92`\` and 93`]`](https://github.com/Siorki/RegPack/issues/47).
 
 It is known from the former stage exactly how many tokens are needed. The module will choose that many from the candidates, leaving others as, unused characters.
 
@@ -29,7 +29,7 @@ The difference between the _number of token candidates_ and the _actual token co
 ###Merge ranges
 
 The starting point for the character class is the one built from ranges while identifying the token space.
-The algorithm works on gaps between ranges, and documents their cost in characters, along with the gain in bytes obtained by bridging the gap with characters. Since those characters will be hidden in the range (and figured by the hyphen), even the usual forbidden characters are allowed here (10`<LF>`, 13`<CR>`, 34`"`, 39`'` and 92`\`). Even better, since they do not eat up a potential token, they are free (cost = 0). The gain also factors in the potential escaping of the beginning or end of range.
+The algorithm works on gaps between ranges, and documents their cost in characters, along with the gain in bytes obtained by bridging the gap with characters. Since those characters will be hidden in the range (and figured by the hyphen), even the usual forbidden characters are allowed here (10`<LF>`, 13`<CR>`, and the [packed string delimiter](Module Interface#packedStringDelimiter)). Even better, since they do not eat up a potential token, they are free (cost = 0). The gain also factors in the potential escaping of the beginning or end of range.
 
 Each iteration, the grap with best ratio `gain/cost` is bridged : all characters in the gap are removed from the token candidates pool. Gaps with cost above the spare character count are not considered. In case of a tie for the ratio, the lower cost is preferred. The comparison accounts for the possibility of a zero cost (if the gap is made of a single, forbidden character).
 The iteration continue even if the gain becomes negative, to avoid getting trapped in a local minimum. Only the shortest regex from all iterations is kept.
