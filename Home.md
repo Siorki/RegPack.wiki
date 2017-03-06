@@ -38,6 +38,8 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 * [Packer, negated character class](Packer, negated character class)
 
 [Visualization tools](Visualization tools)
+* [Pattern view](Pattern view)
+* [Thermal view](Thermal view)
 
 [History and version contents](History)
  
