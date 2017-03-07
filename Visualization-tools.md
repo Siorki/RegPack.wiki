@@ -1,37 +1,13 @@
 # Visualisation tools
 
-## Pattern viewer
+Those tools give a visual feedback on the compression process, showing patterns in the input as well as uncompressed areas. They are useful to spot improvement opportunities in the original code.
 
-### Purpose
+They are only present when RegPack is run inside the browser GUI.
 
-This tool is integrated in RegPack GUI when run in a browser. It highlights the patterns found by the [crusher](Crusher) to give a visual feedback to the user. 
+## [Pattern view](Pattern View)
 
-The viewer was inspired by [Keith Clark's original work](http://keithclark.co.uk/labs/jspackvis/).
+Shows the patterns found by the [crusher](Crusher), using transparency to highlight the areas that get through multiple compression stages.
 
-### Behavior
+## [Thermal view](Thermal view)
 
-The rendering is done in the "Preprocessed" window as the compression is performed on the preprocessor's output.
-
-![Pattern viewer output](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/pattern_viewer1.png)
-
-Individual patterns are surrounded with a colored background. 
-
-In the example below, the patterns are `for(` , `t=` , `512` , `x=` , `=0;` , `256` and `+=`.
-
-![1-level patterns](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/pattern_viewer2.png)
-
- 
-  
-
-
-Long patterns may contain shorter subpatterns. In this case the deeper levels of compression are shown in a darker tone of color. In this example, `t=Math.max(0,Math.min(1,` is a pattern, and so are `Math.` and `0,`. The latter two end up being compressed twice.
-
-![2-level patterns](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/pattern_viewer3.png)
-
-  
-  
-
-
-The tool creates its display from the output of the crusher : 
- - the unpacked (but preprocessed) code
- - the dictionary built by the crusher
+Renders the original code as a color map to show the compression rate for each character.
