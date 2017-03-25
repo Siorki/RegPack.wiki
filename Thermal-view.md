@@ -5,20 +5,22 @@
 
 This tool is integrated in RegPack GUI when run in a browser. It represents the local compression rate on each character of the original code as a color map.
 
-It was requested as a mimic to the features of pngThermal and gzThermal.
+It was requested as a mimic to the features of [pngThermal](https://encode.ru/threads/1725-pngthermal-pseudo-thermal-view-of-PNG-compression-efficiency) and [gzThermal](https://encode.ru/threads/1889-gzthermal-pseudo-thermal-view-of-Gzip-Deflate-compression-efficiency).
 
 
 ## Behavior
 
 The rendering is done next to the "Original source" window once the packing is performed.
 
-(image)
+![Thermal view on an example](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/thermal_view1.png)
 
 The background color of each character illustrates how many bytes are needed to represent it once packed. Dark blue is for the best compression, green and yellow mean mild compression, red is for expansion, as shows this scale :
 
+![Color code by compression rate](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/thermal_view2.png)
+
 There is an obvious parallel between pattern and thermal view. Parts of a pattern that end up in multiple compression level get better compression rates, thus need less bytes to represent them in the output, and are shifted towards the color blue in the thermal view.
 
-(image)
+![Comparison of thermal and pattern views on the same piece of code](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/thermal_view3.png)
 
 The unpacking routine from both the crusher and the packer adds an overhead that is distributed amongst all characters : hence any original code that is not packed end up being slightly expanded.
 
@@ -58,7 +60,7 @@ Then, the algorithm processes the transforms one at a time, starting from the fi
  - otherwise, the output cost (sum of values over the block) is averaged over all characters in the input block
  - if the transform has the `complete` flag unset, the cost is added to the previous values. This represents a chapter being appended to the code, with its length split on the input (or a substring thereof).
 
-(image)
+![One step of transform](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/thermal_view4.png)
 
 Once the loop is completed, the map is represented by a color code as described above. This computation is performed only on the branch yielding the best compression result.
 
