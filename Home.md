@@ -23,7 +23,7 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 
 ## Summary
 
-[Module Interface](Module Interface)
+[Module Interface](Module-Interface)
 
 [Preprocessing](Preprocessing)
 * [Define environment](Module---define-environment)
