@@ -1,15 +1,15 @@
-#Regex packer - negated character class
+# Regex packer - negated character class
 
-##Principle
+## Principle
 
 A negated character class in a regex matches on any character but the listed ranges. It is denoted with an initial caret `^`. For instance, the character class `[^B-DG-K]` excludes B, C, D, G, H, I, J, K, and matches on any ASCII character up to A, E or F, or L and above. 
 
 This module reassigns the tokens to dictionary entries, with the goal to build the shortest regex with a negated char class. It reuses the replacement table from the former stage of the packer without altering it.
 Depending on the character set used by the input code, the result can either be shorter or longer than the previous one.
 
-##Inner clockwork
+## Inner clockwork
 
-###Token space
+### Token space
 
 The module first discriminates ASCII characters between :
 - those present in the uncompressed code, which will be represented as ranges (that will be explicitely excluded by the character class)
@@ -18,7 +18,7 @@ The module first discriminates ASCII characters between :
 
 It is known from the former stage exactly how many tokens are needed. The module will choose that many from the candidates, leaving others as, unused characters.
 
-###Equivalent character classes
+### Equivalent character classes
 
 Unused characters, nevermind the fact that they have not be identified at this point, still serve a purpose : they can pad the character class in order to shorten it.
 
@@ -26,7 +26,7 @@ For instance, characters `a b c d e g h i j` can be represented by the character
 
 The difference between the _number of token candidates_ and the _actual token count_ represents the number of unused characters, that can be sacrificed in order to shorten the character class regex.
 
-###Merge ranges
+### Merge ranges
 
 The starting point for the character class is the one built from ranges while identifying the token space.
 The algorithm works on gaps between ranges, and documents their cost in characters, along with the gain in bytes obtained by bridging the gap with characters. Since those characters will be hidden in the range (and figured by the hyphen), even the usual forbidden characters are allowed here (10`<LF>`, 13`<CR>`, and the [packed string delimiter](Module Interface#packedStringDelimiter)). Even better, since they do not eat up a potential token, they are free (cost = 0). The gain also factors in the potential escaping of the beginning or end of range.
@@ -44,10 +44,10 @@ eval(_);
 ```	
 
 
-##Options
+## Options
 
 The module has no parameter.
 
-##Implementation
+## Implementation
 
 The module is implemented by the method `RegPack.packToNegatedRegexpCharClass()`.
