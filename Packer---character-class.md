@@ -1,13 +1,13 @@
-#Regex packer - character class
+# Regex packer - character class
 
-##Principle
+## Principle
 
 The packer builds on the [crusher](Crusher)'s output, taking advantage of a regex to shorten the unpacking routine.
 This module uses a [character class](http://www.regular-expressions.info/charclass.html) to represent all tokens as ranges, instead of listing them explicitely.
 
-##Inner clockwork
+## Inner clockwork
 
-###Unpacking considerations
+### Unpacking considerations
 
 The [unpacking routine from the crusher](Crusher#add-the-unpacking-routine) features a string containing all tokens used as replacement for dictionary entries, on which it iterates, replacing them one at a time.
 The one from the packer uses a [regular expression](http://www.regular-expressions.info/tutorial.html) that performs the same task, but with subtle differences. On the nth iteration of the loop, instead of matching the nth token in the list, the regex will match the first token present in the string.
@@ -46,13 +46,13 @@ packer_output  =  "Zc" + "Y" + "123ZabcYbaYcbaZacbYba"
 The unpacking routine iterates in the reverse order, first identifying `Y` as a replacement for the string `"Zc"` and performing the replacement in the whole string. However, this is not suitable for the regex, which would trigger on the `Z` inside the entry, instead of the `Y` declaring the token.
 The packer avoids this situation entirely by reordering the dictionary entries.
 
-###Build the dictionary dependency graph
+### Build the dictionary dependency graph
 
 As seen above, upon unpacking, the replacement string (dictionary entry) may not contain any token. That is, the original dictionary entry may not contain any other entry. Or if it does, that second, shorter entry must have been decoded first (and thus no longer be encoded by a token).
 The packer thus build a graph of all the replacement strings with the relation "is a substring of". Since that relation is transitive, the result is a disconnected, [acyclic directed graph](http://mathworld.wolfram.com/AcyclicDigraph.html), also known as a [forest](http://mathworld.wolfram.com/Forest.html).
 
 
-###Prepare token ranges
+### Prepare token ranges
 
 The gain obtained with RegPack v1 over [JsCrush](http://www.iteral.com/jscrush) comes exclusively from the representation of the tokens as ranges in a character class, which is more compact than listing them explicitely. _Although this sometimes does not offset the fact that the unpacking routine is a few bytes longer for the packer. In such a case, the crusher wins._
 
@@ -69,7 +69,7 @@ Ranges are then sorted :
 Tokens will be chosen in that order. 
 
 
-###Replace dictionary entries with tokens
+### Replace dictionary entries with tokens
 
 The packer traverses the graph, choosing at each iteration a node with [outdegree](http://mathworld.wolfram.com/Outdegree.html) 0 (that is, a string that is not a substring of any other dictionary entry), compressing it into a token, then removing it from the graph.
 This algorithm ensures that replacement strings that are substrings of other dictionary entries are packed last, and therefore unpacked first. Following that any string will be unpacked only after other entries it contains have already been expanded.
@@ -81,7 +81,7 @@ Using a different order changes the contents of the packed string, yet does not 
 
 Tokens are picked from the ordered ranges, characters 10`<LF>` and 13`<CR>` are skipped. 
 
-###Add the unpacking routine
+### Add the unpacking routine
 
 The packer builds a character class from the different ranges chosen as token :
 - one or two-character ranges are explicitely listed : `A` , `AB`. If the hyphen `-` is one of those characters, it is placed at the beginning of the character class to avoid any confusion.
@@ -111,7 +111,7 @@ for ( _='compressed input' ; G=/[@-FJ-OX-Z^-`UV$]/.exec(_) ; )
 eval(_);
 ```	
 
-##Options
+## Options
 | Parameter name | Type | Default | Effect |
 |----------------|------|:-------:|--------|
 | `crushGainFactor` | integer | `1` | gain factor in score computation |
@@ -121,7 +121,7 @@ eval(_);
 
 The packer shares the [same options as the crusher](Crusher#options), and uses them for the [same purpose](Crusher#replace-dictionary-entries-with-tokens).
 
-##Implementation
+## Implementation
 
 The module is implemented by the method `RegPack.packToRegexpCharClass()`, using the class `StringHelper` to operate on character classes.
 
