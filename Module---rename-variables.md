@@ -99,7 +99,7 @@ The choice of one character instead of another will not alter the result from th
 However, it has an impact on the [packer](Packer---character-class), which works on character ranges : longer blocks can squeeze more characters into a compact description. The packer uses the opposite order, longest to shortest.
 
 
-###Compatibility with other modules
+### Compatibility with other modules
 
 Variables used in the unpacking routines are also modified to match, as some demo code rely on having them initialized.
 Starting with RegPack v5.0.0, no replacement is performed inside strings.
