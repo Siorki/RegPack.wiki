@@ -1,8 +1,8 @@
-#Quote strings
+# Quote strings
 
 This module was introduced in RegPack v5.
 
-##Principle
+## Principle
 
 Strings in Javascript are enclosed in single `'` or double `"` quotes, or in backticks `` ` `` since ES6. To feature one of these characters inside a string, one must either escape it (costing one byte) or wrap the string with different quotes.
 
@@ -19,15 +19,15 @@ This module optimizes the choice of string delimiters for size, both inside the 
 Note : before the advent of this module, the choice of the quotation mark was done inside the crusher and packer through a count of occurrences, with no attempt to optimize by changing the quotes inside the code.
 
 
-##Inner clockwork
+## Inner clockwork
 
-###String identification
+### String identification
 
 The module first lists all strings present in the input code, identifying delimiters used and also counting all instances of  `'`, `"` and `` ` `` inside the string.
 These will be used later to determine whether the string delimiter should be changed.
 
 
-###Choice of delimiters
+### Choice of delimiters
 
 When a given character is used as a delimiter for a string, all copies of that character inside the string must be escaped :
 ```javascript
@@ -46,7 +46,7 @@ The algorithm iterates on the three candidate delimiters `` ' " ` `` to find the
 
 The chosen delimiter is stored as `PackerData.packedStringDelimiter`.
 
-##Options
+## Options
 
 | Parameter name | Type | Default | Effect |
 |----------------|:----:|:-------:|--------|
@@ -54,7 +54,7 @@ The chosen delimiter is stored as `PackerData.packedStringDelimiter`.
 
 When ES6 use is disabled, the backtick is not considered as a potential replacement for other quotes.
 
-##Implementation
+## Implementation
 
 A preliminary analysis is performed by `Shapeshifter.identifyStrings()`. The methods fills the member variable `PackerData.containedStrings` without altering the input.
 
