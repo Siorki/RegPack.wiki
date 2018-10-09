@@ -15,7 +15,7 @@ Names are not shown by default in the GUI.
 
 Initial value is `""` (empty string)
 
-Names are currently given only by the module [Hash contexts](Module - hash contexts).
+Names are currently given only by the module [Hash contexts](Module---hash-contexts).
 
 
 ## contents
@@ -40,7 +40,7 @@ This is the environment the unpacked code will be executed in. It is prepended d
 
 Initial value is `""` (empty string) 
   
-The module [Define environment](Module - define environment) may change it to `"with(Math)"`
+The module [Define environment](Module---define-environment) may change it to `"with(Math)"`
 
 
 ## packedCodeVarName
@@ -49,7 +49,7 @@ This is the name of the variable containing the packed code. It is unpacked in t
 
 Initial value is `_`
 
-The module [Rename variables](Module - rename variables) may change the name to any other one-letter variable.
+The module [Rename variables](Module---rename-variables) may change the name to any other one-letter variable.
 
 
 ## interpreterCall
@@ -58,8 +58,8 @@ Contains the instruction that will be used to run the unpacked code provided as 
 
 Initial value is `eval(_)`.  
 
-The module [Wrap with setInterval](Module - wrap with setInterval) changes the value to `setInterval(_,delay)`.  
-The module [Rename variables](Module - rename variables) may change the variable to match the value of `packedCodeVarName`.
+The module [Wrap with setInterval](Module---wrap-with-setInterval) changes the value to `setInterval(_,delay)`.  
+The module [Rename variables](Module---rename-variables) may change the variable to match the value of `packedCodeVarName`.
 
 
 ## wrappedInit
@@ -69,7 +69,7 @@ Putting these instructions between the `()` even if `pop()` does not require any
 
 Initial value is `""` (empty string).  
 
-The module [Wrap with setInterval](Module - wrap with setInterval) changes the value to `time=0` with the appropriate name for the time variable.
+The module [Wrap with setInterval](Module---wrap-with-setInterval) changes the value to `time=0` with the appropriate name for the time variable.
 
 
 ## initialDeclarationOffset
@@ -79,7 +79,7 @@ This is usually the beginning of the code (offset zero), however refactoring may
 
 Initial value is zero.  
 
-The module [Wrap with setInterval](Module - wrap with setInterval) changes the value to the beginning of the conditional loop, immediately after the opening bracket.
+The module [Wrap with setInterval](Module---wrap-with-setInterval) changes the value to the beginning of the conditional loop, immediately after the opening bracket.
 
 
 ## containedStrings
@@ -95,7 +95,7 @@ Lists all the strings present in the input code. Each string is stored as an obj
 ```
 
 Initial value is `[]` (empty array). 
-It is then filled by a preliminary phase of the module [Quote strings](Module - quote strings).
+It is then filled by a preliminary phase of the module [Quote strings](Module---quote-strings).
 
 
 ## packedStringDelimiter
@@ -105,7 +105,7 @@ The same quote is also used for the token string for the crusher output (packer 
 
 Initial value is `"`
 
-The module [Quote strings](Module - quote strings) may change the value to either `'` or `` ` ``.
+The module [Quote strings](Module---quote-strings) may change the value to either `'` or `` ` ``.
 
 
 ## result
@@ -113,7 +113,7 @@ The module [Quote strings](Module - quote strings) may change the value to eithe
 Stores the packed string.
 
 Initial value is empty.  
-[Crusher](Crusher) and [Packer](Packer - character class) stages modify that value to the packed string.
+[Crusher](Crusher) and [Packer](Packer--character-class) stages modify that value to the packed string.
 
 
 ## Assembly of the unpacking routine
@@ -123,11 +123,11 @@ The following examples illustrate how these elements are put together.
 
 | example 1 | PackerData member used | example 2 | 
 |-----------|---------------|-----------|
-| `for(_)=` | packedCodeVarName | `for(j)=` |
+| `for(_=` | packedCodeVarName | `for(j=` |
 |`"packedCode"`|packedStringDelimiter , result|`'packedCode'`|
 |`;G=/[tokens]/.exec(_);)with(_.split(G))`|packedCodeVarName|`;G=/[tokens]/.exec(j);)with(j.split(G)))`|
 |`_=join(shift(t=0))`;|wrappedInit|`j=join(shift());`|
 |(empty)|environment|`with(Math)`|
-|`setInterval(_,20)`|interpreterCall|`eval(_)`|
+|`setInterval(_,20)`|interpreterCall|`eval(j)`|
 
 
