@@ -9,11 +9,11 @@ Packing consists in several modules run in sequence, elaborating on the output o
 ### [Crusher](Crusher)
 Creates the dictionary, replacing substrings by tokens, and appends the unpacking routine to the compressed string.
 
-### [Regex - character class](Packer - character class)
+### [Regex - character class](Packer---character-class)
 Rearranges the tokens to use consecutive characters. The matching regex, defining the tokens as a [character class](http://www.regular-expressions.info/charclass.html), is included in the unpacking routine.
 
-### [Regex - negated character class](Packer, negated character class)
-Rearranges the tokens again, this time to use ranges for the complement, so that the tokens are defined using a [negated character class](http://www.regular-expressions.info/charclass.html) (character class starting with a caret ^).
+### [Regex - negated character class](Packer,-negated-character-class)
+Rearranges the tokens again, this time to use ranges for the complement, so that the tokens are defined using a [negated character class](http://www.regular-expressions.info/charclass.html) (character class starting with a caret `^`).
 
 ## Usage
 
