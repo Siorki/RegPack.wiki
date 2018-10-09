@@ -26,24 +26,24 @@ Each phase comprises several steps (or modules), whose execution is not necessar
 [Module Interface](Module Interface)
 
 [Preprocessing](Preprocessing)
-* [Define environment](Module - define environment)
-* [Wrap with setInterval](Module - wrap with setInterval)
-* [Hash contexts](Module - hash contexts)
-* [Quote strings](Module - quote strings)
-* [Rename variables](Module - rename variables)
+* [Define environment](Module---define-environment)
+* [Wrap with setInterval](Module---wrap-with-setInterval)
+* [Hash contexts](Module---hash-contexts)
+* [Quote strings](Module---quote-strings)
+* [Rename variables](Module---rename-variables)
 
 [Packing](Packing)
 * [Crusher](Crusher)
-* [Packer, character class](Packer - character class)
-* [Packer, negated character class](Packer, negated character class)
+* [Packer, character class](Packer---character-class)
+* [Packer, negated character class](Packer,-negated-character-class)
 
-[Visualization tools](Visualization tools)
-* [Pattern view](Pattern view)
-* [Thermal view](Thermal view)
+[Visualization tools](Visualization-tools)
+* [Pattern view](Pattern-view)
+* [Thermal view](Thermal-view)
 
 [History and version contents](History)
  
 ## Current scope
  
-This document was written from March 2016 on and covers RegPack up to version 4.0.x.
-Features for major version 5 are progressively added along with the matching code base.
+This document was written from March 2016 on and covers RegPack up to version 5.0.x.
+Features for upcoming releases will be added along with the matching code base.
