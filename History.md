@@ -52,6 +52,7 @@ It also elaborates on preprocessing :  [Aliasing](Module---hash-contexts) can al
 ## v5
 - 5.0.0, Feb. 2017
 - 5.0.1, Feb. 2017
+- 5.0.2, Oct. 2017
 
 ![RegPack v5](https://raw.githubusercontent.com/Siorki/RegPack/master/wiki_images/workflow_history_v5.png)
 
