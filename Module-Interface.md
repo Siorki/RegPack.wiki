@@ -97,6 +97,20 @@ Lists all the strings present in the input code. Each string is stored as an obj
 Initial value is `[]` (empty array). 
 It is then filled by a preliminary phase of the module [Quote strings](Module---quote-strings).
 
+## containedTemplateLiterals
+(since v5.0.2)
+
+Lists all the templates literals `${....}` in ES6 strings within the code, stored as an array :
+```javascript
+{   
+    begin : 36 // offset to the `{` in the opening delimiter, from the beginning of the input
+    end : 45 // offset to the closing delimiter, from the beginning of the input
+}
+```
+
+Initial value is `[]` (empty array). 
+It is then filled by a preliminary phase of the module [Quote strings](Module---quote-strings).
+
 
 ## packedStringDelimiter
 
